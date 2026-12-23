@@ -14,6 +14,13 @@ CREATE TABLE IF NOT EXISTS conversation_messages (
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS document_chunks (
+    id BIGSERIAL PRIMARY KEY,
+    document_name TEXT,
+    content TEXT,
+    embedding VECTOR(768)
+);
+
 CREATE INDEX IF NOT EXISTS conversation_user_created_at_idx
     ON conversation (user_id, created_at DESC);
 
